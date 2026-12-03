@@ -1,0 +1,6 @@
+import React,{useState} from 'react';
+import {View,Text,Pressable} from 'react-native';
+import {useSelector} from 'react-redux';
+import {topics} from '../data/words';
+import {Page,Heading,Card,Mascot,Progress,C,s} from '../components/ui';
+export default function Vocabulary({navigation}){const [topic,setTopic]=useState(null);const learned=useSelector(x=>x.learning.learnedWords);return <Page><Heading title="Vocabulary" subtitle="Choose a topic and learn at your own pace."/>{topics.map((t,i)=>{const count=t.words.filter(w=>learned.includes(w.id)).length;return <View key={t.name} style={{gap:8}}><Card color={t.color} onPress={()=>setTopic(topic===t.name?null:t.name)}><View style={s.row}><View style={{flex:1}}><Text style={s.h2}>{t.name}</Text><Text style={s.text}>{count}/10 words learned</Text><Progress value={count/10}/></View><Mascot shape={['circle','triangle','square','circle'][i]} color={i===0?'#F3FFD0':C.lime} size={80}/><Text style={s.h2}>{topic===t.name?'−':'+'}</Text></View></Card>{topic===t.name&&t.words.map(w=><Pressable key={w.id} onPress={()=>navigation.navigate('WordDetails',{id:w.id})} style={{backgroundColor:'white',borderRadius:14,padding:14,flexDirection:'row',justifyContent:'space-between'}}><Text style={s.text}>{w.en}</Text><Text style={{color:C.blue,fontWeight:'800'}}>{learned.includes(w.id)?'✓':'→'}</Text></Pressable>)}</View>})}</Page>}
